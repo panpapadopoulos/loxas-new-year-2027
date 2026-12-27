@@ -1,0 +1,45 @@
+{
+  "name": "new-years-invitation",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run db:local && concurrently -k -n site,api,admin \"vite\" \"wrangler dev -c workers/api/wrangler.jsonc --port 8787 --persist-to .wrangler/state\" \"npm run build:admin && wrangler dev -c workers/admin/wrangler.jsonc --port 8788 --inspector-port 9230 --persist-to .wrangler/state\"",
+    "db:local": "wrangler d1 migrations apply loxas-rsvp --local -c workers/api/wrangler.jsonc --persist-to .wrangler/state",
+    "typecheck": "tsc -p tsconfig.web.json && tsc -p tsconfig.workers.json",
+    "test": "vitest run",
+    "build": "npm run build:site && npm run build:admin",
+    "build:site": "vite build",
+    "build:admin": "vite build --config admin/vite.config.ts",
+    "check": "npm run typecheck && npm test && npm run build",
+    "preview": "vite preview",
+    "art": "node scripts/draw-house.mjs && node scripts/share-image.mjs",
+    "cf": "node scripts/cf.mjs",
+    "db:deploy": "node scripts/cf.mjs d1 migrations apply loxas-rsvp --remote -c workers/api/wrangler.jsonc",
+    "deploy:api": "node scripts/cf.mjs deploy -c workers/api/wrangler.jsonc",
+    "deploy:admin": "npm run build:admin && node scripts/cf.mjs deploy -c workers/admin/wrangler.jsonc"
+  },
+  "dependencies": {
+    "@fontsource-variable/commissioner": "^6.0.1",
+    "@fontsource-variable/noto-serif-display": "^6.0.1",
+    "jose": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

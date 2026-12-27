@@ -1,0 +1,37 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  // Public RSVP API. Setup steps: docs/DEPLOYMENT.md
+  "name": "loxas-rsvp-api",
+  // Personal account; stops a deploy from ever going to another one.
+  "account_id": "2dd058708edf3b2acc757bf1111c6456",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+
+  "vars": {
+    "ENVIRONMENT": "production",
+    // The website's address(es), comma-separated, no path and no trailing slash.
+    // Example: "https://panpapadopoulos.github.io,https://party.example.com"
+    "ALLOWED_ORIGINS": "https://panpapadopoulos.github.io"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "loxas-rsvp",
+      // Printed by `npx wrangler d1 create loxas-rsvp`. An identifier, not a secret.
+      // Use the same value in workers/admin/wrangler.jsonc.
+      "database_id": "7e278564-b2c5-40cb-b535-e364955ce1d9",
+      "migrations_dir": "../migrations"
+    }
+  ],
+
+  "ratelimits": [
+    { "name": "BURST_LIMITER", "namespace_id": "2027", "simple": { "limit": 30, "period": 60 } }
+  ],
+
+  // Set with `npx wrangler secret put TURNSTILE_SECRET_KEY -c workers/api/wrangler.jsonc`
+  "secrets": { "required": ["TURNSTILE_SECRET_KEY"] }
+}

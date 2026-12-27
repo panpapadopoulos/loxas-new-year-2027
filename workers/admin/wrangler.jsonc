@@ -1,0 +1,41 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  // Organizer dashboard. Setup steps: docs/DEPLOYMENT.md
+  "name": "loxas-rsvp-admin",
+  // Personal account; stops a deploy from ever going to another one.
+  "account_id": "2dd058708edf3b2acc757bf1111c6456",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+
+  "vars": {
+    // Cloudflare Access (preferred). Both values are identifiers, not secrets.
+    // ACCESS_TEAM_DOMAIN looks like "yourteam.cloudflareaccess.com".
+    // Leave both empty to use the ADMIN_PASSWORD secret instead.
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": ""
+  },
+
+  "assets": {
+    "directory": "../../dist/admin",
+    "binding": "ASSETS",
+    // The Worker checks every request before any file is served.
+    "run_worker_first": true
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "loxas-rsvp",
+      // Same value as in workers/api/wrangler.jsonc.
+      "database_id": "7e278564-b2c5-40cb-b535-e364955ce1d9",
+      "migrations_dir": "../migrations"
+    }
+  ],
+
+  "ratelimits": [
+    { "name": "BURST_LIMITER", "namespace_id": "2028", "simple": { "limit": 120, "period": 60 } }
+  ]
+}

@@ -1,0 +1,2 @@
+# Local development only. Copy to .dev.vars (which Git ignores).
+ADMIN_PASSWORD=local-organizer-password

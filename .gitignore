@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.wrangler/
+coverage/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Guest list exports are private
+*.csv
+
+# The house photograph identifies a private home; only the drawing is published
+streetview.jpg
+
+.taste-skill/
+.DS_Store
+
+# The live dashboard password, kept on this computer only
+organizer-password.txt
