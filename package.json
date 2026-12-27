@@ -20,6 +20,7 @@
     "cf": "node scripts/cf.mjs",
     "db:deploy": "node scripts/cf.mjs d1 migrations apply loxas-rsvp --remote -c workers/api/wrangler.jsonc",
     "deploy:api": "node scripts/cf.mjs deploy -c workers/api/wrangler.jsonc",
+    "deploy:site-path": "node scripts/cf.mjs deploy -c workers/site/wrangler.jsonc",
     "deploy:admin": "npm run build:admin && node scripts/cf.mjs deploy -c workers/admin/wrangler.jsonc"
   },
   "dependencies": {

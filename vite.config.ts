@@ -28,7 +28,7 @@ export default defineConfig(({ mode, command }) => {
   const env = { ...loadEnv(mode, process.cwd(), ['VITE_', 'SITE_', 'BASE_']), ...process.env };
   const siteUrl = (env.SITE_URL ?? 'http://localhost:5173').replace(/\/$/, '');
   return {
-    // GitHub Pages serves project sites from /repository-name/; a custom domain uses /.
+    // BASE_PATH "." makes file paths relative, so one build works at any address.
     base: command === 'build' ? `${(env.BASE_PATH ?? '').replace(/\/$/, '')}/` : '/',
     plugins: [react(), shareTags(siteUrl, env.VITE_API_URL ?? '')],
     build: { outDir: 'dist/site', emptyOutDir: true },

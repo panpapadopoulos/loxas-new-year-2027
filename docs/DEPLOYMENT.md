@@ -1,6 +1,6 @@
 # Putting the invitation online
 
-> Steps 1 to 4 and 6B were completed on December 27, 2026. They are kept here for reference.
+> Steps 1 to 4, 6B and the `/newyear` address were completed on December 27, 2026. They are kept here for reference.
 
 Allow about 30 minutes. Everything fits in the free plans of GitHub and Cloudflare.
 Run commands from the project folder.
@@ -118,7 +118,12 @@ Work through "Check the live site" in [TESTING.md](TESTING.md).
 
 ---
 
-## Custom domain
+## The address panagiotispapadopoulos.com/newyear
+
+The Worker `loxas-invitation` answers only that path and shows the GitHub Pages site there; the rest of the domain is
+unaffected. After changing `workers/site/`, run `npm run deploy:site-path`. To retire the address, delete that Worker.
+
+## Using a whole domain or subdomain instead
 
 Example: `party.example.com`.
 
@@ -128,7 +133,8 @@ Example: `party.example.com`.
    No `CNAME` file is needed when deploying with Actions.
 3. In `workers/api/wrangler.jsonc`: `"ALLOWED_ORIGINS": "https://party.example.com"`, then `npm run deploy:api`.
 4. Turnstile → your widget → add `party.example.com` as a hostname.
-5. GitHub → **Actions → Deploy invitation → Run workflow**, so paths and link previews use the new address.
+5. GitHub → **Settings → Secrets and variables → Actions → Variables**: add `SITE_URL` = `https://party.example.com`, then
+   **Actions → Deploy invitation → Run workflow**, so link previews use the new address.
 
 For a bare domain (`example.com`), use GitHub's four `A` records instead of the CNAME:
 [GitHub's guide](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site).

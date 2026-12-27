@@ -1,0 +1,19 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  // Puts the invitation at panagiotispapadopoulos.com/newyear
+  "name": "loxas-invitation",
+  // Personal account; stops a deploy from ever going to another one.
+  "account_id": "2dd058708edf3b2acc757bf1111c6456",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "panagiotispapadopoulos.com/newyear", "zone_name": "panagiotispapadopoulos.com" },
+    { "pattern": "panagiotispapadopoulos.com/newyear/*", "zone_name": "panagiotispapadopoulos.com" }
+  ],
+  "vars": {
+    "PATH": "/newyear",
+    "UPSTREAM": "https://panpapadopoulos.github.io/loxas-new-year-2027"
+  }
+}

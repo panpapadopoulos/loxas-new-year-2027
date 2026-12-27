@@ -14,7 +14,7 @@
     "ENVIRONMENT": "production",
     // The website's address(es), comma-separated, no path and no trailing slash.
     // Example: "https://panpapadopoulos.github.io,https://party.example.com"
-    "ALLOWED_ORIGINS": "https://panpapadopoulos.github.io"
+    "ALLOWED_ORIGINS": "https://panagiotispapadopoulos.com,https://panpapadopoulos.github.io"
   },
 
   "d1_databases": [

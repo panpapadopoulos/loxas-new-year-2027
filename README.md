@@ -5,6 +5,7 @@ An online invitation with RSVP, and a private guest list for the organizers.
 | Part | Where it runs | Code |
 |---|---|---|
 | Invitation | GitHub Pages | `src/` |
+| Its address, `panagiotispapadopoulos.com/newyear` | Cloudflare Worker `loxas-invitation` | `workers/site/` |
 | RSVP API | Cloudflare Worker `loxas-rsvp-api` | `workers/api/` |
 | Organizer dashboard | Cloudflare Worker `loxas-rsvp-admin` | `workers/admin/`, `admin/` |
 | Replies | Cloudflare D1 `loxas-rsvp` | `workers/migrations/` |

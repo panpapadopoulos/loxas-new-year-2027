@@ -44,15 +44,15 @@ jobs:
           fi
           case "$VITE_TURNSTILE_SITE_KEY" in [123]x000*) echo "::error::That is a Turnstile test key."; exit 1;; esac
 
-      # Knows whether the site lives at /repository/ or on a custom domain.
       - if: github.event_name != 'pull_request'
-        id: pages
         uses: actions/configure-pages@v6
       - if: github.event_name != 'pull_request'
         run: npm run build:site
         env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # The address guests use; link previews point here.
+          SITE_URL: ${{ vars.SITE_URL || 'https://panagiotispapadopoulos.com/newyear' }}
+          # Relative file paths, so the page works at any address.
+          BASE_PATH: '.'
           VITE_API_URL: ${{ vars.VITE_API_URL || 'https://loxas-rsvp-api.giotispapadopoulos.workers.dev' }}
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY || '0x4AAAAAAHEmIdlVVyqOpPcC' }}
       - if: github.event_name != 'pull_request'
