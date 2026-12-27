@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { party } from '../config/party.config';
-import { directionsUrl, formatDate, formatTime, whenLine } from '../config/schema';
+import { directionsUrl, formatDate, formatTime } from '../config/schema';
 import { Botanical, Firework, Garland, House, Star } from './components/Art';
 import { Countdown } from './components/Countdown';
 import { GoldDust } from './components/GoldDust';
@@ -33,7 +33,6 @@ function Hero() {
         <p className="greeting" lang="el">{wording.heroGreeting}</p>
         <h1>{wording.heroTitle.map((line) => <span key={line}>{line} </span>)}</h1>
         <p className="toast">{wording.heroSubtitle}</p>
-        {whenLine(party) && <p className="hero-when">{whenLine(party)}</p>}
         <div className="hero-actions">
           <a className="button" href="#rsvp">RSVP</a>
           <a className="button secondary" href="#details">Info</a>
