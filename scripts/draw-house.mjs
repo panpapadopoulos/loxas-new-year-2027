@@ -165,7 +165,7 @@ for (const y of [360.7, 371.4, 382.1]) out.detail.push(path(line([537, y], [657,
 for (let c = 0; c < 8; c++) for (let q = 0; q < 4; q++) out.detail.push(`<rect x="${X(539.4 + c * 14.8)}" y="${Y(352.4 + q * 10.7)}" width="${(11.6 * S).toFixed(1)}" height="${(6.4 * S).toFixed(1)}" rx="1"/>`);
 for (let x = 539; x < 657; x += 4.6) dot(x, 351 + 0.7 * Math.sin(x));
 for (let y = 354; y < 391; y += 4.6) dot(535.4, y);
-out.wall.push(`<ellipse cx="${X(664.6)}" cy="${Y(353)}" rx="34" ry="60" fill="url(#warm-wash)"/>`, `<ellipse cx="${X(531)}" cy="${Y(353)}" rx="30" ry="60" fill="url(#warm-wash)"/>`);
+out.wall.push(`<ellipse cx="${X(664.6)}" cy="${Y(353)}" rx="34" ry="60" fill="url(#green-wash)"/>`, `<ellipse cx="${X(531)}" cy="${Y(353)}" rx="30" ry="60" fill="url(#green-wash)"/>`);
 out.glow.push(`<rect class="lantern garage" x="${X(529.1)}" y="${Y(347)}" width="${3.8 * S}" height="${11 * S}" rx="5"/>`); out.line.push(`<rect x="${X(529.1)}" y="${Y(347)}" width="${3.8 * S}" height="${11 * S}" rx="5"/>`);
 bowAt(X(531), Y(361), 11); bowAt(X(664.6), Y(361), 11);
 for (let x = 543; x < 656; x += 7.6) out.detail.push(path(line([x, 334.5], [x, 348.5])));
@@ -248,7 +248,7 @@ out.line.push(path(`M${P(300, 408)}C${P(330, 399)} ${P(450, 399)} ${P(486, 408)}
 out.line.push(path(`M${P(234, 419)}C${P(262, 403)} ${P(318, 398)} ${P(362, 395)}M${P(409, 395)}C${P(470, 397)} ${P(520, 402)} ${P(552, 419)}M${P(657, 394)}C${P(676, 400)} ${P(694, 408)} ${P(708, 419)}`, 'drive'));
 
 const g = (name, items) => `<g class="${name}">${items.join('')}</g>`;
-const washes = `<defs>${[['red', '#ff3b52'], ['warm', '#ffcf7d']].map(([n, c]) => `<radialGradient id="${n}-wash"><stop stop-color="${c}" stop-opacity=".62"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
+const washes = `<defs>${[['red', '#ff3b52'], ['green', '#2fd98f']].map(([n, c]) => `<radialGradient id="${n}-wash"><stop stop-color="${c}" stop-opacity=".62"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1530 590" fill="none">` + washes + g('h-wall', out.wall) +
   // Order matters: wall details sit under the roofs, which hide what is behind them.
   g('h-glow', out.glow.filter((x) => !x.includes('dormer'))) + g('h-mask', out.fill) + g('h-glow', out.glow.filter((x) => x.includes('dormer'))) +

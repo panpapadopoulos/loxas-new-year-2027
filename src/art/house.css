@@ -31,6 +31,7 @@
 .house .fir { fill:#1f4a3b;stroke:#9cc39f;stroke-width:1.2; }
 .house .urn { fill:#dcbf86; }
 .house .h-glow .lantern.red { fill:#ff5a6c;opacity:1; }
+.house .h-glow .lantern.garage { fill: #63eeb0; opacity: 1; }
 .house .snow { fill:#dcecff;stroke:#8fb9ee;stroke-width:1.6; }
 .house .arm { stroke:#5f97de;stroke-width:4.5; }
 .house .scarf { stroke:#b3283f;stroke-width:4.5; }
