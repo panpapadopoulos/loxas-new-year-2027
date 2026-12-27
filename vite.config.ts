@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { party } from './config/party.config';
@@ -7,7 +9,9 @@ const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').r
 
 /** Fills index.html from party.config.ts, so shared links show the right card without running any script. */
 function shareTags(siteUrl: string, apiUrl: string): Plugin {
-  const image = `${siteUrl}/${party.images.share}`;
+  // Messaging apps remember pictures by address, so a changed picture gets a new one.
+  const version = createHash('sha256').update(readFileSync(`public/${party.images.share}`)).digest('hex').slice(0, 8);
+  const image = `${siteUrl}/${party.images.share}?v=${version}`;
   const { title, imageAlt } = party.sharing;
   const when = whenLine(party);
   const description = when ? `${when}. ${party.sharing.description}` : party.sharing.description;

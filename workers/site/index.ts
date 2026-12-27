@@ -17,9 +17,12 @@ export default {
       return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
 
     // Visitors' cookies for the rest of the domain are not passed on.
-    const upstream = await fetch(env.UPSTREAM + url.pathname.slice(env.PATH.length), { method: request.method, redirect: 'manual' });
+    const upstream = await fetch(env.UPSTREAM + url.pathname.slice(env.PATH.length) + url.search, { method: request.method, redirect: 'manual' });
     if (upstream.status >= 300 && upstream.status < 400) return new Response('Not found', { status: 404 });
     const response = new Response(upstream.body, upstream);
+    // Built files carry a hash in their name; everything else must update soon after a publish.
+    const hashed = upstream.ok && url.pathname.startsWith(`${env.PATH}/assets/`);
+    response.headers.set('cache-control', hashed ? 'public, max-age=31536000, immutable' : 'public, max-age=300');
     response.headers.set('x-robots-tag', 'noindex, nofollow');
     response.headers.set('x-content-type-options', 'nosniff');
     return response;

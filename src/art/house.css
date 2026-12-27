@@ -22,7 +22,7 @@
 .house .h-door .doors { fill:#2a1d1c; }
 .house .h-door .door-edge { stroke:#dcbf86;stroke-width:1.8; }
 .house .h-door .door-panel { stroke:#dcbf86;stroke-width:.9;opacity:.6; }
-.house .h-deco .wreath-base { stroke:#1f4a3b; }
+.house .h-deco .wreath-base { stroke: #0f3228; }
 .house .h-deco .wreath { stroke:#9cc39f;stroke-width:1.3; }
 .house .garland-base { stroke:#1f4a3b;stroke-width:7; }
 .house .berry { fill:#cf3149; }
@@ -32,6 +32,7 @@
 .house .urn { fill:#dcbf86; }
 .house .h-glow .lantern.red { fill:#ff5a6c;opacity:1; }
 .house .h-glow .lantern.garage { fill: #63eeb0; opacity: 1; }
+.house .h-glow .arch-glow-0, .house .h-glow .arch-glow-2 { fill: #2fae72; opacity: 0.55; }
 .house .snow { fill:#dcecff;stroke:#8fb9ee;stroke-width:1.6; }
 .house .arm { stroke:#5f97de;stroke-width:4.5; }
 .house .scarf { stroke:#b3283f;stroke-width:4.5; }
