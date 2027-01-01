@@ -80,11 +80,10 @@ const screens = {
   ),
   entrees: () => (
     <section className="screen green entrees">
-      <Title of={entrees} />
+      <div className="heading"><PomegranateArt /><Title of={entrees} /><PomegranateArt /></div>
       <div className="groups">
         {entrees.groups.map((g) => <div key={g.title}><h2>{g.title}</h2><Dishes list={g.dishes} /></div>)}
       </div>
-      <PomegranateArt />
     </section>
   ),
   desserts: () => (

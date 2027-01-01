@@ -12,7 +12,7 @@ export const wishes = {
   year: '2027',
   blessing: 'Με υγεία, αγάπη και χαρά',
   nameDay: 'Χρόνια Πολλά, Γιαγιά Κική!',
-  nameDayLine: 'A special toast to Yiayia Kiki',
+  nameDayLine: 'Happy Name Day to all who celebrate',
 };
 
 export const appetizers = {
@@ -27,6 +27,7 @@ export const appetizers = {
     { name: 'Spanakopita', greek: 'Σπανακόπιτα' },
     { name: 'BBQ Meatballs' },
     { name: 'Feta Pomegranate Dip' },
+    { name: 'Chips & Dip' },
     { name: 'Charcuterie' },
   ] as Dish[],
 };
@@ -47,7 +48,7 @@ export const entrees = {
       dishes: [
         { name: 'Greek Baby Potatoes' },
         { name: 'Honey-Glazed Carrots', with: 'Baby carrots with rosemary' },
-        { name: 'Greek Stuffing', with: 'Traditional, with beef, chestnuts, raisins, pine nuts' },
+        { name: 'Traditional Greek Stuffing', with: 'Beef, chestnuts, raisins, pine nuts' },
         { name: 'Broccoli Cheese Casserole' },
         { name: 'Dolmades', greek: 'Ντολμάδες' },
       ],

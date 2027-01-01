@@ -69,18 +69,22 @@ h1 > span { font-size: 0.5em; color: var(--gold-ink); margin-left: 0.5em; }
 .directions p { font-size: 2.5rem; }
 .directions strong { display: block; font: 400 5rem/1.15 var(--serif); color: var(--gold-bright); white-space: nowrap; }
 
-.entrees { padding: 2.4rem 4rem; }
-.entrees h1 { font-size: 6rem; text-align: center; }
-.entrees h1 > span, .green .greek { color: var(--gold); }
-.groups { display: flex; justify-content: space-between; margin-top: 1.6rem; }
-.groups > div { width: 27.5rem; }
-.groups > div:nth-child(2) { width: 36.5rem; }
-.groups > div:nth-child(3) { width: 25rem; }
-.entrees > .pomegranate-art { position: absolute; right: 11rem; bottom: 2.6rem; width: 11.5rem; }
-.groups h2 { font-size: 3.6rem; color: var(--gold); }
-.groups li { margin-top: 2.2rem; }
-.groups .name { font-size: 3rem; }
-.with { font-size: 2rem; color: #e6dcc6; margin-top: 0.2rem; }
+/* Each course sits in an arch, like the front of the house. */
+.entrees { padding: 1.9rem 3rem 2.2rem; display: flex; flex-direction: column; }
+.heading { display: flex; align-items: center; justify-content: center; }
+.heading h1 { font-size: 5.4rem; margin: 0 3rem; }
+.heading h1 > span { color: var(--gold); }
+.heading .pomegranate-art { width: 5rem; }
+.groups { flex: 1; display: flex; justify-content: space-between; margin-top: 1.3rem; }
+.groups > div {
+  width: 27.6rem; padding: 2.6rem 1.8rem 1.5rem; background: var(--ivory); color: var(--midnight); text-align: center;
+  border: 0.3rem solid var(--gold); border-radius: 50% 50% 0 0 / 11rem 11rem 0 0; display: flex; flex-direction: column;
+}
+.groups > div:nth-child(2) { width: 36.4rem; padding-left: 1rem; padding-right: 1rem; }
+.groups h2 { font-size: 4rem; color: var(--burgundy); }
+.groups .dishes { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
+.groups .name { font-size: 2.65rem; font-weight: 450; }
+.with { font-size: 1.95rem; line-height: 1.3; color: #2c3a33; margin-top: 0.2rem; }
 
 .desserts { display: flex; align-items: center; justify-content: space-between; padding-right: 2.5rem; }
 .desserts h1 { font-size: 7.4rem; }
