@@ -76,7 +76,7 @@ h1 > span { font-size: 0.5em; color: var(--gold-ink); margin-left: 0.5em; }
 .groups > div { width: 27.5rem; }
 .groups > div:nth-child(2) { width: 36.5rem; }
 .groups > div:nth-child(3) { width: 25rem; }
-.entrees > .pomegranate-art { position: absolute; left: 11rem; bottom: 2.8rem; width: 12.5rem; }
+.entrees > .pomegranate-art { position: absolute; right: 11rem; bottom: 2.6rem; width: 11.5rem; }
 .groups h2 { font-size: 3.6rem; color: var(--gold); }
 .groups li { margin-top: 2.2rem; }
 .groups .name { font-size: 3rem; }
