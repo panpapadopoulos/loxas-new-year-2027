@@ -84,6 +84,7 @@ const screens = {
       <div className="groups">
         {entrees.groups.map((g) => <div key={g.title}><h2>{g.title}</h2><Dishes list={g.dishes} /></div>)}
       </div>
+      <PomegranateArt />
     </section>
   ),
   desserts: () => (

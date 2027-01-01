@@ -45,9 +45,9 @@ export const entrees = {
     {
       title: 'Sides',
       dishes: [
-        { name: 'Greek-Style Baby Potatoes' },
-        { name: 'Honey-Glazed Baby Carrots', with: 'With rosemary' },
-        { name: 'Traditional Greek Stuffing', with: 'Beef, chestnuts, raisins, pine nuts' },
+        { name: 'Greek Baby Potatoes' },
+        { name: 'Honey-Glazed Carrots', with: 'Baby carrots with rosemary' },
+        { name: 'Greek Stuffing', with: 'Traditional, with beef, chestnuts, raisins, pine nuts' },
         { name: 'Broccoli Cheese Casserole' },
         { name: 'Dolmades', greek: 'Ντολμάδες' },
       ],
