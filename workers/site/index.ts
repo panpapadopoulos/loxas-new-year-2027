@@ -18,6 +18,8 @@ export default {
 
     // Visitors' cookies for the rest of the domain are not passed on.
     const upstream = await fetch(env.UPSTREAM + url.pathname.slice(env.PATH.length) + url.search, { method: request.method, redirect: 'manual' });
+    // GitHub redirects a folder to its trailing slash; do the same at this address.
+    if (upstream.status === 301 && !url.pathname.endsWith('/')) return Response.redirect(`${url.origin}${url.pathname}/${url.search}`, 301);
     if (upstream.status >= 300 && upstream.status < 400) return new Response('Not found', { status: 404 });
     const response = new Response(upstream.body, upstream);
     // Built files carry a hash in their name; everything else must update soon after a publish.

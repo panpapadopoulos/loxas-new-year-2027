@@ -35,7 +35,13 @@ export default defineConfig(({ mode, command }) => {
     // BASE_PATH "." makes file paths relative, so one build works at any address.
     base: command === 'build' ? `${(env.BASE_PATH ?? '').replace(/\/$/, '')}/` : '/',
     plugins: [react(), shareTags(siteUrl, env.VITE_API_URL ?? '')],
-    build: { outDir: 'dist/site', emptyOutDir: true },
+    build: {
+      outDir: 'dist/site',
+      emptyOutDir: true,
+      // The Fire TV's browser can be a few years behind.
+      target: 'chrome87',
+      rolldownOptions: { input: ['index.html', 'tv/index.html'] },
+    },
     server: { port: 5173, strictPort: true },
     preview: { port: 4173, strictPort: true },
   };

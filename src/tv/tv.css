@@ -1,0 +1,100 @@
+/* Sized for a TV: 1rem is one hundredth of a 16:9 screen's width, so everything scales together. */
+:root {
+  --midnight: #0d1830; --gold: #dcbf86; --gold-bright: #ecd6a6; --gold-ink: #7b5a1f; --ivory: #f7f1e5;
+  --evergreen: #17342c; --burgundy: #7a2036;
+  --serif: 'Noto Serif Display Variable', Georgia, serif;
+}
+html { font-size: 1vw; }
+@media (min-aspect-ratio: 16/9) { html { font-size: 1.7778vh; } }
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+body { background: var(--midnight); overflow: hidden; font: 400 2rem/1.35 'Commissioner Variable', system-ui, sans-serif; }
+.stage { position: fixed; top: 0; left: 0; width: 100%; height: 100%; }
+.quiet { cursor: none; }
+.screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; padding: 3.2rem 5rem; animation: appear 1.2s ease-out; }
+@keyframes appear { from { opacity: 0; } }
+h1, h2, .year, .digits, .name, .blessing, .line { font-family: var(--serif); font-weight: 400; line-height: 1.1; }
+.night { background: var(--midnight); color: var(--ivory); text-align: center; z-index: 0; }
+.ivory { background: var(--ivory); color: var(--midnight); }
+.green { background: var(--evergreen); color: var(--ivory); }
+.gold-dust { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+.firework { position: absolute; z-index: -1; animation: burst 10s ease-out infinite backwards; }
+.fw-1 { width: 19rem; top: 9%; left: 3%; }
+.fw-2 { width: 15rem; top: 5%; right: 4%; animation-delay: 4s; }
+@keyframes burst {
+  0% { transform: scale(0.15); opacity: 0; } 10% { opacity: 1; } 30% { transform: scale(1); opacity: 1; }
+  75% { transform: scale(1.03); opacity: 0.55; } 95%, 100% { transform: scale(1.04); opacity: 0; }
+}
+.night .star { position: absolute; z-index: -1; width: 1.5rem; }
+.st-1 { top: 7%; left: 27%; } .st-2 { top: 44%; left: 7%; } .st-3 { top: 11%; right: 26%; } .st-4 { top: 47%; right: 8%; }
+
+/* Wishes */
+.with-house h1 { font-size: 9.6rem; }
+.with-house .year { font-size: 7.6rem; color: var(--gold); line-height: 1; }
+.with-house .house { position: absolute; left: 50%; bottom: 0; width: 72rem; margin-left: -36rem; z-index: -1; }
+.big-year { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.digits { display: flex; align-items: center; font-size: 31rem; line-height: 1; color: var(--gold); font-variant-numeric: lining-nums; }
+.digits .pomegranate-art { width: 21rem; margin: -3.5rem 0.5rem 0; }
+.big-year h1 { font-size: 9rem; }
+.botanical-wish { display: flex; align-items: center; justify-content: space-between; }
+.botanical-wish .botanical { width: 41rem; height: 49rem; flex: none; }
+.botanical-wish > div { flex: 1; text-align: center; }
+.botanical-wish h1 { font-size: 8rem; white-space: nowrap; }
+.botanical-wish .year { font-size: 15rem; color: var(--burgundy); line-height: 1.05; }
+.blessing { font-size: 3.4rem; color: #17342c; margin-top: 1rem; }
+.name-day { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.name-day .garland { width: 54rem; margin-bottom: 2.5rem; }
+.name-day h1 { font-size: 7.6rem; white-space: nowrap; }
+.name-day .line { font-size: 3.6rem; color: var(--gold); margin-top: 1.5rem; }
+.name-day .needles { stroke: #6f9d85; } .name-day .stem { stroke: #9c8250; }
+
+/* Menu */
+.dishes { list-style: none; padding: 0; }
+.dishes li { display: flex; flex-direction: column; }
+h1 > span { font-size: 0.5em; color: var(--gold-ink); margin-left: 0.5em; }
+.greek { font-size: 2.1rem; color: var(--gold-ink); }
+.appetizers { display: flex; align-items: center; justify-content: space-between; padding-right: 4.5rem; }
+.appetizers h1 { font-size: 7.4rem; white-space: nowrap; }
+.appetizers .dishes { margin-top: 2rem; }
+.appetizers li { flex-direction: row; align-items: baseline; margin-top: 1.1rem; }
+.appetizers .name { font-size: 4.3rem; }
+.appetizers .greek { font-size: 2.6rem; margin-left: 1.6rem; }
+.directions {
+  width: 35rem; height: 48rem; flex: none; border-radius: 17.5rem 17.5rem 0 0; background: var(--evergreen); color: var(--ivory);
+  border: 0.3rem solid var(--gold); padding: 3rem 2.5rem 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
+}
+.directions .pomegranate-art { width: 11.5rem; }
+.directions p { font-size: 2.5rem; }
+.directions strong { display: block; font: 400 5rem/1.15 var(--serif); color: var(--gold-bright); white-space: nowrap; }
+
+.entrees { padding: 2.4rem 4rem; }
+.entrees h1 { font-size: 6rem; text-align: center; }
+.entrees h1 > span, .green .greek { color: var(--gold); }
+.groups { display: flex; justify-content: space-between; margin-top: 1.6rem; }
+.groups > div { width: 29rem; }
+.groups > div:nth-child(2) { width: 31rem; }
+.groups > div:nth-child(3) { width: 27rem; }
+.groups h2 { font-size: 3.6rem; color: var(--gold); }
+.groups li { margin-top: 1.55rem; }
+.groups .name { font-size: 2.85rem; }
+.with { font-size: 2rem; color: #e6dcc6; margin-top: 0.2rem; }
+
+.desserts { display: flex; align-items: center; justify-content: space-between; padding-right: 2.5rem; }
+.desserts h1 { font-size: 7.4rem; }
+.desserts .dishes { display: grid; grid-template-columns: 30rem 25rem; column-gap: 1rem; grid-template-rows: repeat(4, 8.4rem); grid-auto-flow: column; margin-top: 2.6rem; }
+.desserts .name { font-size: 3.7rem; }
+.desserts .botanical { width: 33rem; height: 46rem; flex: none; margin-right: -1rem; }
+
+/* Buttons for the Fire TV remote */
+.controls {
+  position: absolute; left: 50%; bottom: 2.4rem; transform: translateX(-50%); display: flex; padding: 0.8rem; border-radius: 99rem;
+  background: #08101f; transition: opacity 0.5s; z-index: 5;
+}
+.quiet .controls { opacity: 0; pointer-events: none; }
+.controls button {
+  font: 550 1.9rem/1 'Commissioner Variable', sans-serif; white-space: nowrap; padding: 1.3rem 1.9rem; border: 0; border-radius: 99rem;
+  background: none; color: var(--ivory); cursor: pointer;
+}
+.controls button:hover, .controls button:focus-visible { background: #2b3c66; outline: none; }
+.controls [aria-pressed='true'] { background: var(--gold); color: var(--midnight); }
+.controls .full { color: var(--gold-bright); }

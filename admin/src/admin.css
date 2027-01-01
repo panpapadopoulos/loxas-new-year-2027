@@ -102,3 +102,11 @@ form .error { margin-top: 0.9rem; }
   .message { grid-column: 1 / -1; order: 1; } .message.blank { display: none; }
   .actions { grid-column: 1 / -1; order: 2; display: flex; padding: 0.25rem 0 0; } .actions button { flex: 1; }
 }
+
+.tv { background: var(--ink); color: #fff; border-radius: 8px; padding: 1rem 1.25rem 1.25rem; margin-bottom: 1.25rem; }
+.tv h2 { font-size: 1.4rem; margin-bottom: 0.75rem; }
+.tv div { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.6rem; }
+.tv button { min-height: 3.5rem; background: #22335f; border-color: #4a5677; color: #fff; font-weight: 550; }
+.tv button:hover { background: #2f4379; }
+.tv [aria-pressed='true'], .tv [aria-pressed='true']:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.tv .error { color: #f3b9bf; margin-top: 0.75rem; }

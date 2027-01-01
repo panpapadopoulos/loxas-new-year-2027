@@ -8,6 +8,7 @@ import { isRsvpOpen } from '../../config/schema';
 import { sha256 } from '../shared/crypto';
 import { errorResponse, HttpError, json, readJson } from '../shared/http';
 import { limitBurst, limitWindow } from '../shared/rate-limit';
+import { readTv } from '../shared/tv';
 import { validateRsvp } from '../shared/rsvp';
 import { verifyTurnstile } from './turnstile';
 
@@ -114,6 +115,8 @@ async function update(request: Request, env: Env): Promise<Response> {
 
 async function route(request: Request, env: Env): Promise<Response> {
   const { pathname } = new URL(request.url);
+  // The TV asks every few seconds from the guests' own Wi-Fi; it must not use up their limit.
+  if (pathname === '/api/tv' && request.method === 'GET') return json(await readTv(env.DB));
   await limitBurst(env.BURST_LIMITER, request);
   if (pathname === '/api/rsvp' && request.method === 'POST') return create(request, env);
   if (pathname === '/api/rsvp/mine' && request.method === 'GET') return read(request, env);

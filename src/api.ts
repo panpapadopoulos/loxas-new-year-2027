@@ -44,6 +44,12 @@ export const changeRsvp = (draft: RsvpDraft, token: string) =>
     body: JSON.stringify(draft),
   });
 
+export async function loadTv(): Promise<{ scene: string; updatedAt: string }> {
+  const response = await fetch(`${API}/api/tv`);
+  if (!response.ok) throw new Error('TV state unavailable');
+  return response.json();
+}
+
 /* ── The guest's private token ───────────────────────────────────
    Kept in this browser, and carried in the edit link after a "#",
    a part of the address that browsers never send to a server.      */

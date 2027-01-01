@@ -1,7 +1,9 @@
 /** Organizer dashboard: serves the page and its API from one origin, behind one lock. */
+import { isTvScene } from '../../config/tv';
 import { HARD_MAX_GUESTS } from '../../config/schema';
 import { errorResponse, HttpError, json, readJson } from '../shared/http';
 import { limitBurst, limitWindow } from '../shared/rate-limit';
+import { readTv } from '../shared/tv';
 import { validateRsvp } from '../shared/rsvp';
 import { authMode, clearedCookie, isOrganizer, login } from './auth';
 import { toCsv } from './csv';
@@ -107,6 +109,13 @@ async function api(request: Request, env: Env, url: URL): Promise<Response> {
         'x-content-type-options': 'nosniff',
       },
     });
+  if (url.pathname === '/api/tv' && method === 'GET') return json(await readTv(env.DB));
+  if (url.pathname === '/api/tv' && method === 'PUT') {
+    const { scene } = ((await readJson(request)) ?? {}) as { scene?: unknown };
+    if (!isTvScene(scene)) throw new HttpError(422, 'invalid', 'The TV has no such screen.');
+    await env.DB.prepare('UPDATE tv_screen SET scene = ?, updated_at = ? WHERE id = 1').bind(scene, new Date().toISOString()).run();
+    return json(await readTv(env.DB));
+  }
   const id = url.pathname.match(/^\/api\/rsvps\/([0-9a-f-]{36})$/)?.[1];
   if (id && method === 'PUT') return edit(id, request, env);
   if (id && method === 'DELETE') return remove(id, env);

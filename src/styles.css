@@ -66,12 +66,9 @@ h1 span { display: block; }
 
 .sky { position: absolute; inset: 0; z-index: -1; }
 .firework { position: absolute; overflow: visible; }
-.firework path { stroke: var(--gold); stroke-width: 0.8; stroke-linecap: round; }
-.firework circle { fill: var(--gold-bright); }
 .fw-a { width: clamp(9rem, 17vw, 17rem); top: 30%; left: 2%; }
 .fw-b { width: clamp(6rem, 12vw, 13rem); top: 4%; right: 2.5%; }
 .fw-c { width: clamp(4.5rem, 9vw, 9rem); top: 39%; right: 15%; }
-.star { fill: var(--gold); width: 1rem; }
 .sky .star { position: absolute; }
 .s1 { top: 12%; left: 31%; width: 0.8rem; } .s2 { top: 12%; left: 9%; } .s3 { top: 9%; right: 33%; width: 0.6rem; }
 .s4 { top: 32%; right: 5%; width: 0.85rem; } .s5 { top: 52%; left: 22%; width: 0.6rem; } .s6 { top: 50%; right: 29%; width: 0.7rem; }
@@ -90,15 +87,6 @@ h1 span { display: block; }
 .letter-art { width: 100%; max-width: 34rem; }
 .letter-art img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 50vw 50vw 0 0; }
 .botanical, .garland { display: block; width: 100%; height: auto; overflow: visible; }
-
-.pine path { fill: none; stroke-linecap: round; }
-.pine .needles { stroke: #2c5a4a; stroke-width: 1.7; }
-.pine .stem { stroke: #6b5531; stroke-width: 3; }
-.pomegranate path { stroke-linejoin: round; stroke-linecap: round; }
-.pomegranate .skin { fill: var(--burgundy); stroke: #f0d9a8; stroke-width: 2.2; }
-.pomegranate .shine { fill: none; stroke: #d98a92; stroke-width: 3; }
-.pomegranate .flesh { fill: #f3dfc0; }
-.pomegranate .seed { fill: #a5223f; }
 
 /* ── Details ──────────────────────────────────────────── */
 .details { background: var(--evergreen); color: var(--ivory); padding: var(--gap) var(--edge); text-align: center; }

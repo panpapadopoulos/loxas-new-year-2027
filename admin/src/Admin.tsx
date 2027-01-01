@@ -1,5 +1,6 @@
 import { type FormEvent, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { HARD_MAX_GUESTS } from '../../config/schema';
+import { TV_SCENES, type TvScene } from '../../config/tv';
 import { api, ApiError, type Draft, type Rsvp, type Session } from './api';
 import { fold, repeatedNames, summarize } from './summary';
 
@@ -109,6 +110,21 @@ function Remove({ rsvp, onClose, onSaved }: { rsvp: Rsvp; onClose: () => void; o
   );
 }
 
+/** Changes what the party TV shows, from any phone that is signed in. */
+function TvRemote() {
+  const [scene, setScene] = useState<TvScene | null>(null);
+  const [error, setError] = useState('');
+  useEffect(() => { api.tv().then(setScene, (e: Error) => setError(e.message)); }, []);
+  const choose = (next: TvScene) => { setError(''); api.showOnTv(next).then(setScene, (e: Error) => setError(e.message)); };
+  return (
+    <section className="tv" aria-label="Party TV">
+      <h2>On the TV</h2>
+      <div>{TV_SCENES.map(([id, label]) => <button key={id} type="button" aria-pressed={scene === id} onClick={() => choose(id)}>{label}</button>)}</div>
+      {error && <p className="error" role="alert">{error}</p>}
+    </section>
+  );
+}
+
 type Filter = 'all' | 'yes' | 'no';
 
 function Dashboard({ session, onSignedOut }: { session: Session; onSignedOut: () => void }) {
@@ -158,6 +174,7 @@ function Dashboard({ session, onSignedOut }: { session: Session; onSignedOut: ()
       </header>
       <main className="board">
         {error && <p className="error banner" role="alert">{error} <button type="button" onClick={refresh}>Try again</button></p>}
+        <TvRemote />
         <dl className="figures">
           <div className="lead"><dt>Guests expected</dt><dd>{rsvps ? totals.guests : '–'}</dd></div>
           {figures.map(([label, n]) => <div key={label}><dt>{label}</dt><dd>{rsvps ? n : '–'}</dd></div>)}

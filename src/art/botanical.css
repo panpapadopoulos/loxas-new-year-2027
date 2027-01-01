@@ -1,0 +1,15 @@
+/* Paint for the drawings in components/Art.tsx, shared by the invitation and the TV. */
+.firework { overflow: visible; }
+.firework path { stroke: var(--gold); stroke-width: 0.8; stroke-linecap: round; }
+.firework circle { fill: var(--gold-bright); }
+.star { fill: var(--gold); width: 1rem; }
+.botanical, .garland, .pomegranate-art { overflow: visible; }
+.pine path { fill: none; stroke-linecap: round; }
+.pine .needles { stroke: #2c5a4a; stroke-width: 1.7; }
+.pine .stem { stroke: #6b5531; stroke-width: 3; }
+.pomegranate path { stroke-linejoin: round; stroke-linecap: round; }
+.pomegranate .skin { fill: var(--burgundy); stroke: #f0d9a8; stroke-width: 2.2; }
+.pomegranate .shine { fill: none; stroke: #d98a92; stroke-width: 3; }
+.pomegranate .flesh { fill: #f3dfc0; }
+.pomegranate .seed { fill: #a5223f; }
+

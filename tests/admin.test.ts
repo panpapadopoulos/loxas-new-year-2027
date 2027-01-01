@@ -70,6 +70,13 @@ it('adds, edits, protects from overwriting, and deletes', async () => {
   expect((await call('DELETE', path, undefined, auth)).status).toBe(404);
 });
 
+it('lets only organizers change the TV, and only to real screens', async () => {
+  expect((await call('PUT', '/api/tv', { scene: 'entrees' })).status).toBe(401);
+  const auth = await signIn();
+  expect((await call('PUT', '/api/tv', { scene: 'nonsense' }, auth)).status).toBe(422);
+  expect(await (await call('PUT', '/api/tv', { scene: 'entrees' }, auth)).json()).toMatchObject({ scene: 'entrees' });
+});
+
 it('refuses changes sent from another website', async () => {
   const auth = await signIn();
   expect((await call('POST', '/api/rsvps', guest, { ...auth, origin: 'https://evil.example' })).status).toBe(403);

@@ -1,3 +1,5 @@
+import type { TvScene } from '../../config/tv';
+
 export interface Rsvp {
   id: string; name: string; attending: boolean; guests: number; message: string;
   source: 'guest' | 'organizer'; createdAt: string; updatedAt: string;
@@ -34,5 +36,7 @@ export const api = {
   list: () => call<{ rsvps: Rsvp[] }>('/api/rsvps').then((r) => r.rsvps),
   add: (draft: Draft) => call('/api/rsvps', 'POST', draft),
   edit: (r: Rsvp, draft: Draft) => call(`/api/rsvps/${r.id}`, 'PUT', { ...draft, updatedAt: r.updatedAt }),
+  tv: () => call<{ scene: TvScene }>('/api/tv').then((r) => r.scene),
+  showOnTv: (scene: TvScene) => call<{ scene: TvScene }>('/api/tv', 'PUT', { scene }).then((r) => r.scene),
   remove: (id: string) => call(`/api/rsvps/${id}`, 'DELETE'),
 };

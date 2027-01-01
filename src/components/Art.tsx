@@ -1,5 +1,6 @@
 import { party } from '../../config/party.config';
 import houseSvg from '../art/house.svg?raw';
+import '../art/botanical.css';
 import '../art/house.css';
 
 /** The drawing is our own generated file, so placing it as markup is safe. */
@@ -81,6 +82,10 @@ function Pomegranate({ x, y, size, turn = 0, open = false }: { x: number; y: num
     </g>
   );
 }
+
+export const PomegranateArt = () => (
+  <svg className="pomegranate-art" viewBox="-62 -84 124 140" aria-hidden="true"><Pomegranate x={0} y={0} size={100} open /></svg>
+);
 
 export const Botanical = () => (
   <svg className="botanical" viewBox="0 0 520 620" aria-hidden="true">

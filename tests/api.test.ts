@@ -94,6 +94,12 @@ it('limits submissions per address', async () => {
   expect((await call('POST', '/api/rsvp', yes, { 'cf-connecting-ip': '203.0.113.6' })).status).toBe(201);
 });
 
+it('tells the TV what to show, without using up the guests\' limit', async () => {
+  const closed = { ...env, BURST_LIMITER: { limit: async () => ({ success: false }) } as unknown as RateLimit };
+  expect(await (await call('GET', '/api/tv', undefined, {}, closed)).json()).toMatchObject({ scene: 'wishes' });
+  expect((await call('PUT', '/api/tv', { scene: 'menu' })).status).toBe(404);
+});
+
 it('refuses oversized and non-JSON bodies', async () => {
   expect((await call('POST', '/api/rsvp', { ...yes, junk: 'x'.repeat(9000) })).status).toBe(413);
   expect((await call('POST', '/api/rsvp', yes, { 'content-type': 'text/plain' })).status).toBe(415);

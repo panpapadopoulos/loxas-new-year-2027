@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { party } from '../../config/party.config';
 
 /** Slow gold flecks. Rests when off screen, and never runs under reduced motion. */
-export function GoldDust() {
+export function GoldDust({ maxRatio = 2 }: { maxRatio?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;
@@ -17,7 +17,7 @@ export function GoldDust() {
     });
     let flecks: ReturnType<typeof make>[] = [];
     const resize = () => {
-      const ratio = Math.min(devicePixelRatio, 2);
+      const ratio = Math.min(devicePixelRatio, maxRatio);
       ({ clientWidth: width, clientHeight: height } = canvas);
       canvas.width = width * ratio;
       canvas.height = height * ratio;
@@ -49,6 +49,6 @@ export function GoldDust() {
     });
     visible.observe(canvas);
     return () => { cancelAnimationFrame(frame); resized.disconnect(); visible.disconnect(); };
-  }, []);
+  }, [maxRatio]);
   return <canvas ref={ref} className="gold-dust" aria-hidden="true" />;
 }
